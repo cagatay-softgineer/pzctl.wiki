@@ -33,6 +33,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Scheduling and Backups]] | Timed restarts, warnings, and backup retention |
 | [[Mods]] | Workshop scanning and load order |
 | [[Profiles]] | Keeping a test world beside your live one |
+| [[Game data]] | Item and skill catalogs read from the game |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
 | [[Diagnosing crashes]] | Finding the mod that broke the server |
 | [[Logging]] | Controlling how much the server logs |

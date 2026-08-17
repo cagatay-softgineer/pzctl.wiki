@@ -49,7 +49,7 @@ Tests come first because several queued features modify the line-preserving INI 
 
 Some planned work rests on things that could not be confirmed from documentation and need checking against a real install:
 
-- **Item icons.** If they are only available inside `media/texturepacks/*.pack`, the image half of the GM pickers needs a pack parser — a much larger job. The searchable name/ID pickers are worth shipping either way.
+- ~~**Item icons** and the `.pack` question~~ — **resolved.** A dedicated server ships no textures at all: no textures directory, no item PNGs, no `.pack` archives. No pack parser is needed, and no icons are possible. The GM pickers are name/ID only. See [[Game data]].
 - **The `-statistic` startup flag.** No source documents its output format, and community reports say it was dropped from the stock startup script. Its replacement for health monitoring is the perf log plus port-liveness checks.
 
 ## Contributing

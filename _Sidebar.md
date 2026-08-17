@@ -14,6 +14,7 @@
 - [[Scheduling and Backups]]
 - [[Mods]]
 - [[Profiles]]
+- [[Game data]]
 
 **Operations**
 - [[Diagnosing crashes]]
