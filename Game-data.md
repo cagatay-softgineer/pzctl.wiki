@@ -2,7 +2,7 @@
 
 pzctl reads the installed game's own files to build searchable catalogs of **items** and **skills**. Nothing is baked into pzctl, so what you see matches the build you have — including anything mods add.
 
-These back the Game Master tools. They are also readable directly:
+These back the [[Game master]] tools - the item search and the skill picker. They are also readable directly:
 
 | Endpoint | Returns |
 |---|---|

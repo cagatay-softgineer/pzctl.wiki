@@ -1,8 +1,36 @@
 # Game master tools
 
-Actions that change the game world rather than administer the server. Currently: granting XP.
+Actions that change the game world rather than administer the server: giving items and granting XP.
 
 Everything here runs through the game's own admin commands and needs the server running.
+
+## Give item
+
+The **Give item** card on the Dashboard puts an item into a player's inventory.
+
+Type part of a name in the search box, press **select** on the result you want, set a quantity, then **Give**.
+
+### Search by the name, not the id
+
+The command underneath needs an id like `Base.Axe`. There are around **5000 of them** on a Build 42 install, which is why admins normally keep a wiki tab open to copy one.
+
+Search instead. Type "axe" and you get every match, each showing the id it will send beside the name — so you can still cross-reference a guide, and you can see exactly what is going to the server.
+
+Modded items appear automatically, since the list is read from your install rather than baked into pzctl. A modded item with no translation shows the name from its own script.
+
+### A bare name will not work
+
+`Axe` is not an item id; `Base.Axe` is. If you somehow send the short form, the server accepts the command and does nothing — so pzctl refuses it up front and tells you, rather than letting it fail silently.
+
+This is why picking from the results matters: the id is filled in for you.
+
+### Quantity
+
+Capped at 1000 per grant. Spawning tens of thousands of items will bog a server down, and a number that large is almost always a typo.
+
+### No pictures
+
+A dedicated server ships no item textures, so there is nothing to show. See [[Game data]].
 
 ## Grant XP
 
@@ -55,4 +83,4 @@ Every grant is written to the pzctl console log, as with [[Moderation]] actions.
 
 ## Not yet available
 
-Item and vehicle spawning, teleporting, weather control, horde spawning and player state toggles are all planned — see the [Game Master Tools milestone](https://github.com/cagatay-softgineer/pzctl/milestone/8). All of them work today by typing the command into the Dashboard console box.
+Vehicle spawning, teleporting, weather control, horde spawning and player state toggles are all planned — see the [Game Master Tools milestone](https://github.com/cagatay-softgineer/pzctl/milestone/8). All of them work today by typing the command into the Dashboard console box.
