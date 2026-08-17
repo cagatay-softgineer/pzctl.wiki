@@ -14,6 +14,7 @@
 - [[Mods]]
 
 **Operations**
+- [[Diagnosing crashes]]
 - [[Security]]
 - [[Troubleshooting]]
 

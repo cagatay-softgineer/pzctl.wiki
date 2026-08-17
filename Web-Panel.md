@@ -65,6 +65,8 @@ The game's own log files, read-only. Distinct from the Dashboard console, which 
 
 Pick a file from the dropdown to see the end of it. There is an optional auto-refresh, which only polls while the tab is on screen.
 
+The **diagnose crash** button scans every game log for errors and reports which mod they name, if any - see [[Diagnosing crashes]].
+
 ### What you will see
 
 Project Zomboid rotates its logs per session with a timestamp prefix, so filenames look like `25-08-17_12-00-00_DebugLog-server.txt` rather than staying constant. pzctl discovers them by pattern and labels what it recognises:

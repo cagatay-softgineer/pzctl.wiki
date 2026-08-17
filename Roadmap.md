@@ -10,7 +10,7 @@ Every issue traces to a documented Project Zomboid server capability rather than
 
 **Phases 1 and 2 are complete.** Shipped so far: the test suite and CI (#12), backup restore (#4), the game log viewer (#6), live config changes (#23), kick/ban moderation (#2), whitelist management (#1) and the mod update check (#31).
 
-Phase 3 is next and is the largest block - the bulk of the remaining operational work.
+Phase 3 is under way: crash diagnosis (#7) has shipped. It is the largest block - the bulk of the remaining operational work.
 
 | Phase | Focus |
 |---|---|

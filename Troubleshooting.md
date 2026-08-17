@@ -18,17 +18,16 @@ This is crash-loop detection working as intended. After `max_restarts` failures 
 
 **The most common cause is a bad Workshop mod.** To investigate:
 
-1. Read the console output on the Dashboard, and `pzctl-data\logs\console-YYYY-MM-DD.log`
-2. Open the **Logs** tab and read the game's own `debug` log. Boot failures and Java exceptions land there and often name the offending mod — this is usually the fastest route to an answer
-3. Bisect the `Mods` list: disable half, start, repeat
+1. Open the **Logs** tab and press **diagnose crash**. This reads the game's logs and reports any mod they name — see [[Diagnosing crashes]]. It is the fastest route to an answer when it finds something.
+2. If nothing is named, read the `debug` log yourself on the same tab. Boot failures and Java exceptions land there.
+3. Read the pzctl console on the Dashboard, or `pzctl-data\logs\console-YYYY-MM-DD.log`, for what happened around the exit.
+4. Bisect the `Mods` list: disable half, start, repeat. Slow, but it always works — and it is the fallback when the logs name nobody.
 
 Other causes worth checking:
 
 - **A mod was updated on the Workshop** and no longer matches what the server expects. Use **Check for mod updates** on the Mods tab to ask the server directly, remembering that a clean result only means nothing was flagged
 - **A load-order problem** — a mod loading before a library it depends on
 - **A Java version mismatch**, which produces cryptic startup failures
-
-Automating some of this is [issue #7](https://github.com/cagatay-softgineer/pzctl/issues/7).
 
 ## The server will not start after changing memory settings
 

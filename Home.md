@@ -13,7 +13,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Manages** Workshop mods and their load order, and asks the server whether they need updating
 - **Schedules** restarts (with in-game countdown warnings) and backups
 - **Restores** a world from any backup, with the current one saved first
-- **Shows** the game's own log files, so crashes can be diagnosed from the panel
+- **Shows** the game's own log files, and names the mod they blame for a crash
 - **Moderates** players - kick, ban, unban and whitelist, with every action logged
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
@@ -29,6 +29,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Scheduling and Backups]] | Timed restarts, warnings, and backup retention |
 | [[Mods]] | Workshop scanning and load order |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
+| [[Diagnosing crashes]] | Finding the mod that broke the server |
 | [[Troubleshooting]] | Common failures and what causes them |
 | [[Roadmap]] | Planned features and how work is sequenced |
 
