@@ -9,7 +9,7 @@ pzctl sends commands one of two ways:
 | **RCON** (configured) | You see the server's reply in the panel |
 | **stdin** (fallback) | The command is written to the server's input; you get no structured response |
 
-RCON also lets pzctl poll the live player count. Without it, the panel is flying blinder than it needs to.
+RCON also lets pzctl poll the live player count, and it is **required** for **Save & apply live** on the Server INI tab - applying settings without a restart depends on the server's replies, which stdin cannot give. Without RCON, the panel is flying blinder than it needs to.
 
 ## Setup
 

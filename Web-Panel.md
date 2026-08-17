@@ -88,4 +88,26 @@ This tab cannot modify anything. It can only read files that appear in its own l
 
 ## A note on config changes
 
-Changes to the INI and SandboxVars take effect **at server boot**, so they need a restart. Both files are written atomically, and only the values you actually changed are rewritten — comments, key order, and settings pzctl does not know about are preserved byte-for-byte.
+Both files are written atomically, and only the values you actually changed are rewritten — comments, key order, and settings pzctl does not know about are preserved byte-for-byte.
+
+**Sandbox** changes take effect at server boot, so they need a restart.
+
+**Server INI** has two buttons:
+
+| Button | Effect |
+|---|---|
+| **Save** | Writes the file. The server picks the values up at its next start. |
+| **Save & apply live** | Writes the file, then pushes each changed option to the running server over RCON and reloads the options — no restart, nobody disconnected. |
+
+The file is written first either way and stays the source of truth, so a failed live push still leaves correct values on disk.
+
+### What live apply will not do
+
+pzctl does not keep a list of which options are live-applicable — it sends them and reports what the server replies, because the server is the authority on its own behaviour. So the result message is worth reading rather than assuming success.
+
+Options consumed while the server is starting are refused up front and reported as needing a restart, since pushing them could not work:
+
+- `DefaultPort`, `UDPPort`, `RCONPort`, `RCONPassword`, `UPnP`, `IP` — sockets are bound at startup
+- `Mods`, `WorkshopItems`, `Map` — content is loaded at startup
+
+Live apply requires RCON. Without it there would be no reply to report, so it refuses rather than claiming a success it cannot verify. See [[RCON Setup]].

@@ -42,9 +42,16 @@ See [[RCON Setup]]. The usual cause is that `RCONPassword` was set in the INI bu
 
 ## Config changes are not taking effect
 
-INI and SandboxVars are read by the game **at boot**. Restart the server.
+**Sandbox** changes are read at boot. Restart the server.
 
-(Some options can in principle be changed live via the game's own admin commands — making pzctl use that is [issue #23](https://github.com/cagatay-softgineer/pzctl/issues/23) — but today, restart.)
+**Server INI** changes can often be applied without a restart — use **Save & apply live** instead of **Save**. If you used plain Save, the values are on disk but the running server has not picked them up.
+
+Live apply can still leave a setting inactive, for two reasons:
+
+- The option is one pzctl refuses to push because the server consumes it at startup — ports, RCON settings, and `Mods`/`WorkshopItems`/`Map`. These are reported as needing a restart.
+- The server declined it. pzctl reports whatever the server replies rather than assuming success, so check the message it showed you.
+
+Live apply also needs RCON configured. Without it the button reports that and does nothing — the file is still saved. See [[RCON Setup]].
 
 ## I restored the wrong backup
 

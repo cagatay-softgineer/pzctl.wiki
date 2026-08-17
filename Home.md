@@ -9,6 +9,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Supervises** the server process, streaming its console to the panel and to disk
 - **Auto-restarts** on unexpected exit, with escalating backoff and crash-loop detection
 - **Edits** `servertest.ini` and `SandboxVars.lua` without destroying comments or key order
+- **Applies** many server settings to a running server, without a restart
 - **Manages** Workshop mods and their load order
 - **Schedules** restarts (with in-game countdown warnings) and backups
 - **Restores** a world from any backup, with the current one saved first
