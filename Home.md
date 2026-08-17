@@ -32,6 +32,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Mods]] | Workshop scanning and load order |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
 | [[Diagnosing crashes]] | Finding the mod that broke the server |
+| [[Logging]] | Controlling how much the server logs |
 | [[Troubleshooting]] | Common failures and what causes them |
 | [[Roadmap]] | Planned features and how work is sequenced |
 

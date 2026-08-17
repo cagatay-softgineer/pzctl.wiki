@@ -107,6 +107,18 @@ Crash-loop detection exists so a server that is broken — usually by a bad mod 
 
 See [[RCON Setup]].
 
+## `logging`
+
+Controls how much the game server writes to its logs. Both are lists of the game's
+`DebugType` category names, applied at launch:
+
+| Key | Becomes |
+|---|---|
+| `debug` | `-debuglog=<comma separated>` |
+| `disable` | `-disablelog=<comma separated>` |
+
+Empty by default, which leaves the server's own defaults alone. See [[Logging]].
+
 ## `schedule`
 
 Both `restarts` and `backups` are lists of job objects:

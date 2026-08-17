@@ -28,7 +28,7 @@ Tests come first because several queued features modify the line-preserving INI 
 |---|---|
 | Player & Moderation Tools | Whitelist, kick/ban, access levels, anti-cheat |
 | Backup & Recovery | Restore workflow, off-host destinations |
-| Diagnostics & Logs | Game log viewing, crash diagnosis, verbosity |
+| Diagnostics & Logs ✅ | Game log viewing, crash diagnosis, verbosity — complete |
 | Scheduling & Notifications | Flexible job scheduling, Discord webhooks |
 | Mods & Workshop | Update detection, load-order linting |
 | Reliability Hardening | Test suite, Linux/macOS support |

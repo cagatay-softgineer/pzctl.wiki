@@ -46,7 +46,12 @@ It does not blame the mod you added most recently, or the last one in your load 
 - pzctl keeps no record of when mods were added or reordered, so it genuinely does not know what is recent.
 - A confident wrong answer costs you more than no answer. You would disable an innocent mod, restart, crash again, and have lost time while the real cause sat untouched.
 
-So a blank result is not a failure of the tool. It means the evidence is not there, and the next step is bisecting your mod list by hand — halve it, start, repeat. Tedious, but conclusive.
+So a blank result is not a failure of the tool. It means the evidence is not there.
+
+Two things to try next:
+
+- **Turn the logging up** and reproduce the crash, so the next attempt has something to read — see [[Logging]].
+- **Bisect your mod list** by hand: halve it, start, repeat. Tedious, but conclusive.
 
 ## What it does not cover
 

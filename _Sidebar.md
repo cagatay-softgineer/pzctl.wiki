@@ -16,6 +16,7 @@
 
 **Operations**
 - [[Diagnosing crashes]]
+- [[Logging]]
 - [[Security]]
 - [[Troubleshooting]]
 
