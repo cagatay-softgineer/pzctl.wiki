@@ -66,9 +66,61 @@ Reasons are treated more leniently, since they are free text you typed: quotes a
 
 If a target is refused, nothing is sent to the server at all.
 
+## Whitelist
+
+The **Whitelist** card on the Dashboard controls who may join.
+
+### Enforce
+
+The toggle writes the `Open` setting in your server .ini. Note that `Open` describes the *server*, not the whitelist, so the two are inverted:
+
+| Whitelist | `Open` |
+|---|---|
+| enforced | `false` |
+| off | `true` |
+
+pzctl handles the conversion — the toggle means what it says. The card also tells you which state you are in, in words, because this is an easy thing to get backwards and the consequence of being wrong is a server open to everyone.
+
+Turning the whitelist on does **not** need a restart when the server is running and RCON is configured; it uses the same live-apply path as the Server INI tab. If the live push is refused, the setting is still saved and takes effect at the next start — the message tells you which happened.
+
+### Adding and removing users
+
+| Action | Command sent |
+|---|---|
+| Add | `adduser "username" "password"` |
+| Remove | `removeuserfromwhitelist "username"` |
+
+Adding a user requires a password, because that is what the game's command takes — you are creating their account credentials.
+
+### Your player passwords are not logged
+
+Every command pzctl sends is normally echoed to the console and written to `pzctl-data\logs\`. That would put a new player's password in a file in cleartext.
+
+It does not. The whitelist path sends the real command to the server but writes a redacted form to the console and the log:
+
+```
+> adduser "bob" "********"
+```
+
+The password goes to the server and nowhere else. The username is still logged, so you keep a record of who was added.
+
+Two things this does **not** protect against:
+
+- **RCON is unencrypted.** The password crosses the network in the clear. On the default loopback binding that is fine; over a network, use a VPN or tunnel — see [[Security]].
+- **The server stores its own record** of the account. pzctl has no say in that.
+
+### There is no whitelist listing
+
+As with bans, pzctl cannot show you who is currently whitelisted — the game keeps that in its database with no documented command to read it back. Removing a user works by typing their name.
+
+### Rejected joins
+
+pzctl does not currently show you who tried to join and was turned away. That needs a log format nobody has confirmed yet, and guessing at it would produce a list that quietly misses people — see [issue #45](https://github.com/cagatay-softgineer/pzctl/issues/45).
+
+For now, a player who is not whitelisted has to tell you out-of-band that they could not get in.
+
 ## Not yet available
 
 - **Access levels** — promoting a player to moderator or admin ([issue #3](https://github.com/cagatay-softgineer/pzctl/issues/3))
-- **Whitelist management** ([issue #1](https://github.com/cagatay-softgineer/pzctl/issues/1))
 
-Both are available today by typing the command into the Dashboard console box.
+Available today by typing `setaccesslevel "name" "moderator"` into the Dashboard console box.

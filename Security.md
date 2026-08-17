@@ -33,6 +33,8 @@ Do not put it directly on the open internet. Put it behind one of:
 
 The RCON password additionally lives in cleartext in the server INI, and RCON is an unencrypted protocol. Keep `rcon.host` on `127.0.0.1` unless you have a specific reason not to.
 
+**Player passwords.** Adding a whitelisted user sends that player's password to the server over RCON. pzctl never writes it to the console or the log - the echo is redacted (see [[Moderation]]) - but RCON itself is unencrypted, so on a non-loopback binding the password crosses the network in the clear.
+
 ## Known limitations
 
 These are accepted tradeoffs of the current design, not oversights:

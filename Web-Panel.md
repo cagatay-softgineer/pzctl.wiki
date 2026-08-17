@@ -13,6 +13,7 @@ The header shows server state, uptime, player count, memory use and RCON status,
 - Quick-command chips for common commands
 - Online player list, with kick and ban buttons on each player - see [[Moderation]]
 - A moderation card for unbans and Steam ID / IP bans
+- A whitelist card: enforce on/off, and adding or removing whitelisted users
 - Upcoming scheduled jobs
 - Key filesystem paths
 
