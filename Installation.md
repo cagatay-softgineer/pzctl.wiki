@@ -9,9 +9,19 @@ pzctl has no other dependencies.
 
 ## Install
 
-Drop the `pzctl/` folder and `PZ-Control.bat` into your dedicated server install directory — the same folder as `StartServer64.bat`.
+Download the latest zip from the [Releases page](https://github.com/cagatay-softgineer/pzctl/releases) and unzip it into your dedicated server install directory — the same folder as `StartServer64.bat`.
+
+That is the whole install. The zip contains exactly the files that belong there: the `pzctl/` package, `PZ-Control.bat`, `pzctl.json.example`, the README and the licence.
 
 This repository does not ship the game server itself, only the control layer.
+
+### Installing from a clone instead
+
+If you would rather track the repository, copy the `pzctl/` folder and `PZ-Control.bat` into the server directory yourself. Do **not** copy `tests/` or `.github/` — they are not needed at runtime.
+
+### Which version am I running?
+
+The version is shown in the panel header, next to the PZCONTROL name, and printed when the daemon starts. Quote it when reporting a problem.
 
 Optionally copy `pzctl.json.example` to `pzctl.json` in that directory to pre-fill settings. If you skip this, the daemon creates `pzctl.json` with defaults and a freshly generated random token on first launch.
 
