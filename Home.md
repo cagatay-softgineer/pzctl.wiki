@@ -14,7 +14,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Schedules** restarts (with in-game countdown warnings) and backups
 - **Restores** a world from any backup, with the current one saved first
 - **Shows** the game's own log files, and names the mod they blame for a crash
-- **Moderates** players - kick, ban, unban and whitelist, with every action logged
+- **Moderates** players - kick, ban, whitelist and in-game roles, with every action logged
 - **Updates itself** - checks for a newer release on request and installs it
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
@@ -26,7 +26,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Updating]] | Checking for and installing a newer pzctl |
 | [[Configuration]] | Every `pzctl.json` key explained |
 | [[Web Panel]] | What each tab does |
-| [[Moderation]] | Kicking, banning, unbanning and the whitelist |
+| [[Moderation]] | Kicking, banning, the whitelist and in-game roles |
 | [[RCON Setup]] | Enabling RCON and why it matters |
 | [[Scheduling and Backups]] | Timed restarts, warnings, and backup retention |
 | [[Mods]] | Workshop scanning and load order |

@@ -119,8 +119,34 @@ pzctl does not currently show you who tried to join and was turned away. That ne
 
 For now, a player who is not whitelisted has to tell you out-of-band that they could not get in.
 
+## Access levels
+
+The **Set role** control on the Moderation card gives a player an in-game role.
+
+This is the player's role *inside the game*. It is not related to the pzctl panel, which has a single admin token and no user accounts of its own — see [[Security]].
+
+### The levels
+
+Highest to lowest:
+
+| Level | Roughly |
+|---|---|
+| `admin` | Everything: all commands, server settings, player management, debug |
+| `moderator` | Kick, ban, teleport, chat moderation, spectate |
+| `overseer` | Invisibility, godmode, spectate and chat, but cannot interact with the world |
+| `gm` | Spawn items and zombies, teleport, godmode — visible to players |
+| `observer` | Spectate only, no interaction and no chat |
+| `none` | **Demotes.** Removes all elevated access |
+
+**Use `none` to take access away.** There is no `user` level, and giving an unrecognised level fails quietly rather than reporting an error — you would think you had demoted someone when you had not.
+
+Promoting to `admin` asks you to confirm, since it hands over every command and the server settings.
+
+### Unrecognised levels
+
+pzctl sends what you choose and lets the server judge it, rather than refusing anything outside the list above. If a future game build adds a role, it will work without pzctl needing a change. The trade is that a typo produces silence rather than an error, which is why the panel offers the six as a dropdown.
+
 ## Not yet available
 
-- **Access levels** — promoting a player to moderator or admin ([issue #3](https://github.com/cagatay-softgineer/pzctl/issues/3))
-
-Available today by typing `setaccesslevel "name" "moderator"` into the Dashboard console box.
+- **Anti-cheat presets** ([issue #34](https://github.com/cagatay-softgineer/pzctl/issues/34)) — applying one policy across all eight `AntiCheat*` options at once
+- **A pending-join queue** ([issue #45](https://github.com/cagatay-softgineer/pzctl/issues/45)) — seeing who was turned away from a whitelisted server

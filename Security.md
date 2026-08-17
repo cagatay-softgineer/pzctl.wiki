@@ -44,6 +44,7 @@ These are accepted tradeoffs of the current design, not oversights:
 - No audit log of who did what — there is only one identity
 - No CSRF protection beyond the token requirement
 - Anyone with the token can start, stop, reconfigure, and modify the game server, and read its console
+- In-game access levels (admin, moderator, and so on) are a **separate** system belonging to the game - see [[Moderation]]. Granting someone in-game admin does not give them the pzctl panel, and vice versa
 
 ## Reporting a vulnerability
 
