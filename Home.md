@@ -10,7 +10,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Auto-restarts** on unexpected exit, with escalating backoff and crash-loop detection
 - **Edits** `servertest.ini` and `SandboxVars.lua` without destroying comments or key order
 - **Applies** many server settings to a running server, without a restart
-- **Manages** Workshop mods and their load order
+- **Manages** Workshop mods and their load order, and asks the server whether they need updating
 - **Schedules** restarts (with in-game countdown warnings) and backups
 - **Restores** a world from any backup, with the current one saved first
 - **Shows** the game's own log files, so crashes can be diagnosed from the panel

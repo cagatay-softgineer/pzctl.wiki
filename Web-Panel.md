@@ -43,7 +43,9 @@ Additionally:
 
 ## Mods
 
-See [[Mods]].
+Active load order, raw ID lists, and a browser of installed Workshop content.
+
+Also a **Check for mod updates** button, which asks the running server whether its mods need updating. Note that the game has no "up to date" reply, so a clean result means "nothing was flagged" rather than confirmation - see [[Mods]].
 
 ## Launcher
 

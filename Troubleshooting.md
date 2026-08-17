@@ -24,7 +24,7 @@ This is crash-loop detection working as intended. After `max_restarts` failures 
 
 Other causes worth checking:
 
-- **A mod was updated on the Workshop** and no longer matches what the server expects
+- **A mod was updated on the Workshop** and no longer matches what the server expects. Use **Check for mod updates** on the Mods tab to ask the server directly, remembering that a clean result only means nothing was flagged
 - **A load-order problem** — a mod loading before a library it depends on
 - **A Java version mismatch**, which produces cryptic startup failures
 

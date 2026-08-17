@@ -8,12 +8,14 @@ Every issue traces to a documented Project Zomboid server capability rather than
 
 **Phase 1 is complete.** Shipped: the test suite (#12, with CI running on every push and pull request), the backup restore workflow (#4), and the game log viewer (#6).
 
-Phase 2 is nearly done: live config changes (#23), the kick/ban moderation UI (#2) and whitelist management (#1) have all shipped. Only the RCON-based mod update check (#31) remains.
+**Phases 1 and 2 are complete.** Shipped so far: the test suite and CI (#12), backup restore (#4), the game log viewer (#6), live config changes (#23), kick/ban moderation (#2), whitelist management (#1) and the mod update check (#31).
+
+Phase 3 is next and is the largest block - the bulk of the remaining operational work.
 
 | Phase | Focus |
 |---|---|
 | **1 - Safety net** ✅ | Tests, backup restore, log viewing — all shipped |
-| **2 - Daily value** | Live config ✅, kick/ban ✅, whitelist ✅, mod update check (#31) |
+| **2 - Daily value** ✅ | Live config, kick/ban, whitelist, mod update check - all shipped |
 | **3 - Depth** | The bulk of operational features |
 | **4 - GM tools** | Event-running and world manipulation |
 | **5 - Big lift** | Cross-platform support |

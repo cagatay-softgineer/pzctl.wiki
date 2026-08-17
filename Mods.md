@@ -42,11 +42,38 @@ Separate IDs with **semicolons**, not commas — a comma is a common and confusi
 
 Map mods need their folder listed in `Map` as well as the mod being present in `Mods`. A `Map` entry whose mod is missing or misordered is a documented cause of startup failures. Linting for this is [issue #11](https://github.com/cagatay-softgineer/pzctl/issues/11).
 
-## Updates
+## Checking for mod updates
 
-pzctl does not currently detect that a Workshop mod has been updated. This matters because Workshop content can desync between host and clients, and the usual fix is restarting the server after an update.
+The **Check for mod updates** button on the Mods tab asks the server itself, using its `checkModsNeedUpdate` command.
 
-Two approaches are planned: an offline mtime-based indicator ([issue #10](https://github.com/cagatay-softgineer/pzctl/issues/10)) and the game's own `checkModsNeedUpdate` RCON command ([issue #31](https://github.com/cagatay-softgineer/pzctl/issues/31)).
+This matters because Workshop content desyncs between host and clients when a mod updates, and the fix is restarting the server so it picks up the new version.
+
+The server must be running.
+
+### The answer does not come back immediately
+
+The command does not reply with a result. It replies:
+
+> Checking started. The answer will be written in the log file and in the chat
+
+The real answer appears in the server's log a little later. pzctl sends the command and then watches the logs for it, which is why the button sits on "asking the server..." for a few seconds rather than answering at once.
+
+### Reading the result
+
+| What you see | What it means |
+|---|---|
+| **mods need updating** | The server said so. Restart it to pick up the new versions. |
+| **no update announced** | The server did not report a problem within the check window. |
+
+That second row is worded carefully, and the wording is the point.
+
+**Project Zomboid has no "mods are up to date" message.** The command only ever announces a problem. So "no update announced" means exactly that — no warning arrived. It is *not* confirmation that your mods are current, because the same silence would result from a check that failed, a log pzctl could not read, or an answer that took longer than the window.
+
+pzctl will not tell you your mods are up to date, because the server never tells pzctl that. Treat a clean result as "nothing was flagged", not as an all-clear.
+
+### If RCON is not configured
+
+This check needs the server running and reachable. An offline indicator based on comparing Workshop folder timestamps is planned for the case where RCON is unavailable or the server is stopped — [issue #10](https://github.com/cagatay-softgineer/pzctl/issues/10).
 
 ## When a mod breaks your server
 
