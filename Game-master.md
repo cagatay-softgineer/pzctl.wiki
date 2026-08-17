@@ -1,8 +1,29 @@
 # Game master tools
 
-Actions that change the game world rather than administer the server: giving items and granting XP.
+Actions that change the game world rather than administer the server: spawning vehicles, giving items and granting XP.
 
 Everything here runs through the game's own admin commands and needs the server running.
+
+## Spawn vehicle
+
+The **Spawn vehicle** card searches the vehicles your install has and drops one into the world.
+
+Enter a target, search for a vehicle, press **select**, then **Spawn**.
+
+### Target: a player or a place
+
+Either works:
+
+- **A player name** — the vehicle appears at that player
+- **Coordinates** as `x,y,z` — for example `10700,9200,0`
+
+A target with a comma in it that is not three numbers is refused rather than treated as a name. `1,2` is a mistyped coordinate, and sending it as a player name would simply match nobody and fail without telling you why.
+
+### The list
+
+241 vehicles on a Build 42 install, searched by name. Around 200 have a proper name from the game's translations; the rest are burnt and smashed variants shown under their script name, like `CarNormalBurnt`. Those are still real spawnable vehicles, so they are listed rather than hidden.
+
+The id being sent is shown beside each result.
 
 ## Give item
 
