@@ -1,0 +1,22 @@
+### pzctl
+
+- [[Home]]
+
+**Getting started**
+- [[Installation]]
+- [[Configuration]]
+- [[RCON Setup]]
+
+**Using it**
+- [[Web Panel]]
+- [[Scheduling and Backups]]
+- [[Mods]]
+
+**Operations**
+- [[Security]]
+- [[Troubleshooting]]
+
+**Project**
+- [[Roadmap]]
+- [Issues](https://github.com/cagatay-softgineer/pzctl/issues)
+- [Project board](https://github.com/users/cagatay-softgineer/projects/2)

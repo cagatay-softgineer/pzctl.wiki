@@ -1,0 +1,55 @@
+# Roadmap
+
+Planned work is tracked on the [pzctl roadmap project board](https://github.com/users/cagatay-softgineer/projects/2) — 38 issues across 11 milestones, sequenced into phases.
+
+Every issue traces to a documented Project Zomboid server capability rather than a guess.
+
+## Phases
+
+| Phase | Focus |
+|---|---|
+| **1 — Safety net** | Tests, backup restore, log viewing |
+| **2 — Daily value** | Live config changes, moderation UI, mod update checks |
+| **3 — Depth** | The bulk of operational features |
+| **4 — GM tools** | Event-running and world manipulation |
+| **5 — Big lift** | Cross-platform support |
+
+Tests come first because several queued features modify the line-preserving INI and SandboxVars writers, where a silent bug corrupts someone's server config rather than throwing an error.
+
+## Milestones
+
+| Milestone | Theme |
+|---|---|
+| Player & Moderation Tools | Whitelist, kick/ban, access levels, anti-cheat |
+| Backup & Recovery | Restore workflow, off-host destinations |
+| Diagnostics & Logs | Game log viewing, crash diagnosis, verbosity |
+| Scheduling & Notifications | Flexible job scheduling, Discord webhooks |
+| Mods & Workshop | Update detection, load-order linting |
+| Reliability Hardening | Test suite, Linux/macOS support |
+| Remote Access | Cloudflare Tunnel |
+| Game Master Tools | Spawning, teleport, weather, hordes |
+| Live Configuration | Changing options without a restart |
+| Performance & Monitoring | JVM tuning, health checks |
+| Server Lifecycle | SteamCMD updates, multiple world profiles |
+
+## Notable dependencies
+
+- **#35 blocks #36, #37, #38** — the GM pickers all need the game-data catalog
+- **#23 → #24** — drift detection only matters once live config changes exist
+- **#4 before #29** — a bad SteamCMD update is exactly when restore is needed
+- **#12 before #13** — do not port to a second platform without tests
+
+## Open questions
+
+Some planned work rests on things that could not be confirmed from documentation and need checking against a real install:
+
+- **Item icons.** If they are only available inside `media/texturepacks/*.pack`, the image half of the GM pickers needs a pack parser — a much larger job. The searchable name/ID pickers are worth shipping either way.
+- **The `-statistic` startup flag.** No source documents its output format, and community reports say it was dropped from the stock startup script. Its replacement for health monitoring is the perf log plus port-liveness checks.
+
+## Contributing
+
+See `CONTRIBUTING.md`. The constraints that apply to everything:
+
+- Standard library only — no new dependencies without discussion
+- Config writers must keep preserving comments, key order, and unknown keys
+- Game metadata is read at request time, not copied into pzctl

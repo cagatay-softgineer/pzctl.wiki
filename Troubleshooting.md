@@ -1,0 +1,71 @@
+# Troubleshooting
+
+## The server will not start, and pzctl says so immediately
+
+**No admin credentials set.** The dedicated server cannot boot headless without an admin username and password — it would sit waiting on an interactive prompt forever. pzctl blocks the start and tells you rather than appearing to hang.
+
+Set them on the **Launcher** tab.
+
+## The Server INI / Sandbox tabs are empty
+
+Expected on a fresh install. `servertest.ini` and `servertest_SandboxVars.lua` do not exist until the server's **first successful boot** generates them.
+
+Start the server once, then reload the panel.
+
+## The server starts, then dies repeatedly, then pzctl gives up
+
+This is crash-loop detection working as intended. After `max_restarts` failures inside `restart_window_sec`, pzctl stops trying rather than restarting forever.
+
+**The most common cause is a bad Workshop mod.** To investigate:
+
+1. Read the console output in the panel, and `pzctl-data\logs\console-YYYY-MM-DD.log`
+2. Read the game's own `server-console.txt` under `Zomboid/Logs/` — boot failures and Java exceptions land there, and often name a mod
+3. Bisect the `Mods` list: disable half, start, repeat
+
+Other causes worth checking:
+
+- **A mod was updated on the Workshop** and no longer matches what the server expects
+- **A load-order problem** — a mod loading before a library it depends on
+- **A Java version mismatch**, which produces cryptic startup failures
+
+Automating some of this is [issue #7](https://github.com/cagatay-softgineer/pzctl/issues/7).
+
+## The server will not start after changing memory settings
+
+`-Xms` memory must actually be reservable or the JVM refuses to start. If you set `xms` higher than what the machine can give, the server fails at launch rather than starting small.
+
+Also check you have not inherited the stock `StartServer64.bat` value — it ships allocating **16 GB**, which is more than most hosts have.
+
+## RCON will not connect
+
+See [[RCON Setup]]. The usual cause is that `RCONPassword` was set in the INI but the server has not been restarted since — the listener only opens at boot.
+
+## Config changes are not taking effect
+
+INI and SandboxVars are read by the game **at boot**. Restart the server.
+
+(Some options can in principle be changed live via the game's own admin commands — making pzctl use that is [issue #23](https://github.com/cagatay-softgineer/pzctl/issues/23) — but today, restart.)
+
+## My backup folder is enormous
+
+Project Zomboid runs its **own** backups independently of pzctl's, and `BackupsOnStart` defaults to `true` — so every pzctl-initiated restart triggers a PZ-side backup as well.
+
+Check `BackupsCount`, `BackupsOnStart`, `BackupsPeriod` and `BackupsOnVersionChange` in the server INI alongside pzctl's own `backup.retention`. See [[Scheduling and Backups]].
+
+## The panel will not load from another machine
+
+The default bind is `127.0.0.1`, which is loopback-only. Start with `--host 0.0.0.0` to expose it — then read [[Security]] first, because the panel is plain HTTP.
+
+## Where the logs are
+
+| Path | Contents |
+|---|---|
+| `pzctl-data\logs\console-YYYY-MM-DD.log` | pzctl's capture of the server console |
+| `Zomboid/Logs/server-console.txt` | The game's own console log, including boot errors |
+| `Zomboid/Logs/` | Other game logs — client actions, perk changes |
+
+pzctl does not currently display the game's own log files in the panel; that is [issue #6](https://github.com/cagatay-softgineer/pzctl/issues/6).
+
+## Still stuck
+
+Open an issue with your OS, Python version, the action that triggered the problem, and the relevant log output. See `CONTRIBUTING.md`.
