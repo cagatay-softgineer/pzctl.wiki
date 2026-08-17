@@ -20,3 +20,4 @@
 - [[Roadmap]]
 - [Issues](https://github.com/cagatay-softgineer/pzctl/issues)
 - [Project board](https://github.com/users/cagatay-softgineer/projects/2)
+- [License (GPL-3.0)](https://github.com/cagatay-softgineer/pzctl/blob/master/LICENSE)

@@ -39,3 +39,14 @@ These are deliberate and apply to any contribution:
 ## Scope
 
 This repository ships the control layer only — not the game server. You need an existing Project Zomboid Dedicated Server install to point it at.
+
+## License
+
+pzctl is released under the [GNU General Public License v3.0](https://github.com/cagatay-softgineer/pzctl/blob/master/LICENSE).
+
+You may use, modify and redistribute it, including commercially. If you distribute it — modified or not — you must do so under the same license and make the source available.
+
+Two things this does **not** cover:
+
+- **Project Zomboid itself.** The game and its dedicated server are not part of this project and carry their own terms. pzctl only reads the game's files and talks to its server.
+- **Running a modified pzctl as a service.** GPL-3.0 obligations attach to *distribution*, not to hosting. Someone who modifies pzctl and runs it for others without distributing the code is not required to publish their changes.
