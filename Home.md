@@ -15,6 +15,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Restores** a world from any backup, with the current one saved first
 - **Shows** the game's own log files, and names the mod they blame for a crash
 - **Moderates** players - kick, ban, whitelist and in-game roles, with every action logged
+- **Grants XP** using skill ids read from the game, not typed by hand
 - **Updates itself** - checks for a newer release on request and installs it
 - **Updates the game server** through SteamCMD, with a backup taken first
 - **Keeps multiple worlds** as named profiles you can switch between
@@ -34,6 +35,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Mods]] | Workshop scanning and load order |
 | [[Profiles]] | Keeping a test world beside your live one |
 | [[Game data]] | Item and skill catalogs read from the game |
+| [[Game master]] | Granting XP and other world actions |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
 | [[Diagnosing crashes]] | Finding the mod that broke the server |
 | [[Logging]] | Controlling how much the server logs |

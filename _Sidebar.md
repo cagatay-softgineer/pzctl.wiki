@@ -15,6 +15,7 @@
 - [[Mods]]
 - [[Profiles]]
 - [[Game data]]
+- [[Game master]]
 
 **Operations**
 - [[Diagnosing crashes]]
