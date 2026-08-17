@@ -146,7 +146,39 @@ Promoting to `admin` asks you to confirm, since it hands over every command and 
 
 pzctl sends what you choose and lets the server judge it, rather than refusing anything outside the list above. If a future game build adds a role, it will work without pzctl needing a change. The trade is that a typo produces silence rather than an error, which is why the panel offers the six as a dropdown.
 
+## Anti-cheat
+
+On the **Server INI** tab, an *Anti-cheat* card gathers the server's 24 protection checks in one place.
+
+### What they are
+
+The setting is `AntiCheatProtectionType1` through `AntiCheatProtectionType24`. Each is simply **on or off**, and all are **on by default** — there is no severity setting, no "log instead of kick" mode. A check either runs or it does not.
+
+If a key is missing from your `servertest.ini`, that check is **on**. The panel shows it that way rather than pretending it is off.
+
+Changes take effect at the next server start.
+
+### Leave them alone unless a mod tells you otherwise
+
+Turning a check off removes protection the server would otherwise give you. The legitimate reason to do it is specific: **a mod trips one of the checks and players get kicked**.
+
+Two are commonly involved, and the panel labels them:
+
+| Type | Meaning |
+|---|---|
+| 12 | Lua checksum mismatch |
+| 21 | Malformed packet / packet checksum |
+
+If a mod's documentation names a type, turn off that one. Do not disable everything to make a problem go away — *disable all* exists for completeness and asks you to confirm, but it is rarely the right answer.
+
+### Why most types are just numbers
+
+Only 12 and 21 carry descriptions. The other 22 appear as `Type 3`, `Type 17` and so on.
+
+That is deliberate. **No complete published list of what all 24 check exists.** pzctl could have shown a confident-sounding description for every one, but a wrong label is worse than no label — you would turn off the wrong check believing you had turned off the right one, and the original problem would remain while your server lost a protection it needed.
+
+If you find out what a type means, the log usually says: the server prints lines like `Type 12 = Lua Checksum Mismatch` when a check fires.
+
 ## Not yet available
 
-- **Anti-cheat presets** ([issue #34](https://github.com/cagatay-softgineer/pzctl/issues/34)) — applying one policy across all eight `AntiCheat*` options at once
 - **A pending-join queue** ([issue #45](https://github.com/cagatay-softgineer/pzctl/issues/45)) — seeing who was turned away from a whitelisted server

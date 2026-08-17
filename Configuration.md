@@ -107,6 +107,13 @@ Crash-loop detection exists so a server that is broken — usually by a bad mod 
 
 See [[RCON Setup]].
 
+## Anti-cheat settings
+
+These live in the **server** .ini rather than `pzctl.json`:
+`AntiCheatProtectionType1` to `AntiCheatProtectionType24`, boolean, all on by
+default. Manage them from the Anti-cheat card on the Server INI tab - see
+[[Moderation]].
+
 ## `logging`
 
 Controls how much the game server writes to its logs. Both are lists of the game's

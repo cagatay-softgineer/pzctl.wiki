@@ -84,6 +84,17 @@ Check `BackupsCount`, `BackupsOnStart`, `BackupsPeriod` and `BackupsOnVersionCha
 
 Two further contributors if you have used restore: each restore writes an extra safety archive, and the `<server_name>.replaced-*` folders it leaves behind are full copies of a world that are **never** pruned automatically.
 
+## Players are kicked when they join, and mods are installed
+
+Often an anti-cheat check reacting to a mod. The server log names the type when a
+check fires - lines like `Type 12 = Lua Checksum Mismatch`.
+
+Find the number, then turn off **that** type on the Anti-cheat card of the Server INI
+tab and restart. Types 12 and 21 are the ones mods trip most often.
+
+Turn off only the type involved. Disabling all 24 removes protection you probably
+want, and usually is not what fixes it. See [[Moderation]].
+
 ## The panel will not load from another machine
 
 The default bind is `127.0.0.1`, which is loopback-only. Start with `--host 0.0.0.0` to expose it — then read [[Security]] first, because the panel is plain HTTP.
