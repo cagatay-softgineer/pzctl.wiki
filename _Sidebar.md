@@ -13,6 +13,7 @@
 - [[Moderation]]
 - [[Scheduling and Backups]]
 - [[Mods]]
+- [[Profiles]]
 
 **Operations**
 - [[Diagnosing crashes]]

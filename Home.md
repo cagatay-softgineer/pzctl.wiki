@@ -17,6 +17,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Moderates** players - kick, ban, whitelist and in-game roles, with every action logged
 - **Updates itself** - checks for a newer release on request and installs it
 - **Updates the game server** through SteamCMD, with a backup taken first
+- **Keeps multiple worlds** as named profiles you can switch between
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
 ## Pages
@@ -31,6 +32,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[RCON Setup]] | Enabling RCON and why it matters |
 | [[Scheduling and Backups]] | Timed restarts, warnings, and backup retention |
 | [[Mods]] | Workshop scanning and load order |
+| [[Profiles]] | Keeping a test world beside your live one |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
 | [[Diagnosing crashes]] | Finding the mod that broke the server |
 | [[Logging]] | Controlling how much the server logs |

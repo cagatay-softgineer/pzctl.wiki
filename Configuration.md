@@ -57,7 +57,7 @@ Note that Windows paths need escaped backslashes in JSON (`C:\\Users\\...`).
 
 | Key | Meaning |
 |---|---|
-| `server_name` | The server name PZ uses. Determines which config files and save folder are loaded — `servertest` means `servertest.ini` and `servertest_SandboxVars.lua`. |
+| `server_name` | The server name PZ uses, and therefore which profile is active. Determines which config files and save folder are loaded — `servertest` means `servertest.ini` and `servertest_SandboxVars.lua`. Switch it from the Profiles card rather than by hand; see [[Profiles]]. |
 | `zomboid_dir` | Your Zomboid data directory, normally `%USERPROFILE%\Zomboid`. |
 | `cache_dir` | Optional override for the game's cache directory. Empty means default. |
 | `admin_username` / `admin_password` | Required. The server will not boot headless without admin credentials — it would block on an interactive prompt. |
