@@ -9,6 +9,7 @@
 
 **Using it**
 - [[Web Panel]]
+- [[Moderation]]
 - [[Scheduling and Backups]]
 - [[Mods]]
 

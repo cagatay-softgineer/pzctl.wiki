@@ -11,7 +11,8 @@ The header shows server state, uptime, player count, memory use and RCON status,
 - Live console stream (Server-Sent Events) with the full scrollback pzctl has captured
 - A command box that sends to RCON when configured, otherwise to the server's stdin
 - Quick-command chips for common commands
-- Online player list
+- Online player list, with kick and ban buttons on each player - see [[Moderation]]
+- A moderation card for unbans and Steam ID / IP bans
 - Upcoming scheduled jobs
 - Key filesystem paths
 

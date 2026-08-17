@@ -43,6 +43,8 @@ See [[Security]].
 
 ## What RCON can do
 
-Project Zomboid's admin commands cover far more than pzctl currently surfaces in its UI — player management, bans and whitelisting, item and vehicle spawning, teleporting, weather control, and live option changes among them. You can type any of them into the Dashboard command box today.
+Project Zomboid's admin commands cover more than pzctl surfaces as buttons - item and vehicle spawning, teleporting, weather control and whitelisting among them. You can type any of them into the Dashboard command box today.
+
+Player moderation ([[Moderation]]) and live config apply already have proper UI.
 
 Making the most useful ones first-class is a substantial part of the [[Roadmap]].
