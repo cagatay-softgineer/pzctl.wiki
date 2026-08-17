@@ -104,6 +104,23 @@ Note the game **rotates its logs per session with a timestamp prefix**, so the f
 
 Only pzctl's own logs are in `pzctl-data\`; everything else belongs to the game.
 
+## pzctl will not start after an upgrade
+
+Your previous version is still there. The upgrade renames it rather than deleting it.
+
+1. Stop pzctl if it is running
+2. In your server folder, delete the new `pzctl/` directory
+3. Rename `pzctl.previous-<timestamp>` back to `pzctl`
+4. Start pzctl again
+
+Your `pzctl.json` and `pzctl-data/` are untouched by an upgrade, so nothing else needs restoring.
+
+## I upgraded but the version has not changed
+
+Expected until you restart. Replacing the files does not swap the code that is already running - Python keeps the loaded modules in memory for the life of the process.
+
+Close pzctl and start it again. See [[Updating]].
+
 ## Still stuck
 
 Open an issue with your OS, Python version, the action that triggered the problem, and the relevant log output. See `CONTRIBUTING.md`.

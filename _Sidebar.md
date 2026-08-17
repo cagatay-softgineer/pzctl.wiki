@@ -4,6 +4,7 @@
 
 **Getting started**
 - [[Installation]]
+- [[Updating]]
 - [[Configuration]]
 - [[RCON Setup]]
 

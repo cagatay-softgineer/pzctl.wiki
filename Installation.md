@@ -19,6 +19,10 @@ This repository does not ship the game server itself, only the control layer.
 
 If you would rather track the repository, copy the `pzctl/` folder and `PZ-Control.bat` into the server directory yourself. Do **not** copy `tests/` or `.github/` — they are not needed at runtime.
 
+### Updating later
+
+pzctl can check for and install newer releases from the panel - see [[Updating]].
+
 ### Which version am I running?
 
 The version is shown in the panel header, next to the PZCONTROL name, and printed when the daemon starts. Quote it when reporting a problem.

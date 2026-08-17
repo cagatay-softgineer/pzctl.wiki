@@ -15,6 +15,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Restores** a world from any backup, with the current one saved first
 - **Shows** the game's own log files, and names the mod they blame for a crash
 - **Moderates** players - kick, ban, unban and whitelist, with every action logged
+- **Updates itself** - checks for a newer release on request and installs it
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
 ## Pages
@@ -22,6 +23,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | Page | Contents |
 |---|---|
 | [[Installation]] | Getting pzctl into your server directory and running it |
+| [[Updating]] | Checking for and installing a newer pzctl |
 | [[Configuration]] | Every `pzctl.json` key explained |
 | [[Web Panel]] | What each tab does |
 | [[Moderation]] | Kicking, banning, unbanning and the whitelist |
