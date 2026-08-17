@@ -18,8 +18,8 @@ This is crash-loop detection working as intended. After `max_restarts` failures 
 
 **The most common cause is a bad Workshop mod.** To investigate:
 
-1. Read the console output in the panel, and `pzctl-data\logs\console-YYYY-MM-DD.log`
-2. Read the game's own `server-console.txt` under `Zomboid/Logs/` — boot failures and Java exceptions land there, and often name a mod
+1. Read the console output on the Dashboard, and `pzctl-data\logs\console-YYYY-MM-DD.log`
+2. Open the **Logs** tab and read the game's own `debug` log. Boot failures and Java exceptions land there and often name the offending mod — this is usually the fastest route to an answer
 3. Bisect the `Mods` list: disable half, start, repeat
 
 Other causes worth checking:
@@ -84,13 +84,19 @@ The default bind is `127.0.0.1`, which is loopback-only. Start with `--host 0.0.
 
 ## Where the logs are
 
+The game's logs are readable from the **Logs** tab in the panel — you do not need to go to the filesystem for them. See [[Web Panel]].
+
+On disk:
+
 | Path | Contents |
 |---|---|
-| `pzctl-data\logs\console-YYYY-MM-DD.log` | pzctl's capture of the server console |
-| `Zomboid/Logs/server-console.txt` | The game's own console log, including boot errors |
-| `Zomboid/Logs/` | Other game logs — client actions, perk changes |
+| `pzctl-data\logs\console-YYYY-MM-DD.log` | pzctl's own capture of the server console, one file per day |
+| `Zomboid/Logs/` | The game's logs, rotated per session |
+| `Zomboid/server-console.txt` | The game's console log — location varies by version, so pzctl checks here and in `Logs/` |
 
-pzctl does not currently display the game's own log files in the panel; that is [issue #6](https://github.com/cagatay-softgineer/pzctl/issues/6).
+Note the game **rotates its logs per session with a timestamp prefix**, so the file is `25-08-17_12-00-00_DebugLog-server.txt` rather than a fixed name. Sorting that directory by date is the quickest way to find the session you care about — or just use the Logs tab, which lists newest first.
+
+Only pzctl's own logs are in `pzctl-data\`; everything else belongs to the game.
 
 ## Still stuck
 

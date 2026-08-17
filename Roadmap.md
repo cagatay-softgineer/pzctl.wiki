@@ -6,11 +6,13 @@ Every issue traces to a documented Project Zomboid server capability rather than
 
 ## Phases
 
-**Shipped so far:** the test suite (#12, with CI on every push and pull request) and the backup restore workflow (#4).
+**Phase 1 is complete.** Shipped: the test suite (#12, with CI running on every push and pull request), the backup restore workflow (#4), and the game log viewer (#6).
+
+Next up is phase 2 — live config changes (#23) is the highest-value item, since it removes a server restart from the most common admin action.
 
 | Phase | Focus |
 |---|---|
-| **1 - Safety net** | Tests ✅, backup restore ✅, log viewing (#6) |
+| **1 - Safety net** ✅ | Tests, backup restore, log viewing — all shipped |
 | **2 - Daily value** | Live config changes, moderation UI, mod update checks |
 | **3 - Depth** | The bulk of operational features |
 | **4 - GM tools** | Event-running and world manipulation |

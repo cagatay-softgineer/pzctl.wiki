@@ -55,6 +55,37 @@ Lists existing archives and offers a manual **back up now** action.
 
 Each archive has a **restore** button. Restoring replaces the current world, so it is guarded — see [[Scheduling and Backups]] for exactly what it does and what it refuses to do.
 
+## Logs
+
+The game's own log files, read-only. Distinct from the Dashboard console, which is pzctl's live capture of the server process — this tab shows what the **game** writes to disk.
+
+Pick a file from the dropdown to see the end of it. There is an optional auto-refresh, which only polls while the tab is on screen.
+
+### What you will see
+
+Project Zomboid rotates its logs per session with a timestamp prefix, so filenames look like `25-08-17_12-00-00_DebugLog-server.txt` rather than staying constant. pzctl discovers them by pattern and labels what it recognises:
+
+| Label | Contents |
+|---|---|
+| `console` | `server-console.txt` — boot output and startup errors |
+| `debug` | The session debug log, where Java exceptions and mod crashes land |
+| `perks` | Skill level changes, when `PerkLogs` is enabled |
+| `client actions` | Player actions, per the `ClientActionLogs` INI option |
+| `chat`, `admin`, `users`, `commands`, `items`, `map`, `pvp` | The game's other per-session logs |
+| `other` | Anything pzctl does not recognise — a new game version or a mod's log still appears rather than being hidden |
+
+Files are listed newest first.
+
+### Only the end of the file
+
+A long-running server's log can reach hundreds of megabytes, so the tab shows the last portion (256 KB) rather than loading the whole thing. When a file is truncated it says *showing the end only*, and the size shown is the **full** file size.
+
+The newest entries are at the bottom, as in the file itself.
+
+### Read-only, and contained
+
+This tab cannot modify anything. It can only read files that appear in its own listing — the game's `Logs/` directory and `server-console.txt`. Other files in your Zomboid folder are neither listed nor readable through it.
+
 ## A note on config changes
 
 Changes to the INI and SandboxVars take effect **at server boot**, so they need a restart. Both files are written atomically, and only the values you actually changed are rewritten — comments, key order, and settings pzctl does not know about are preserved byte-for-byte.

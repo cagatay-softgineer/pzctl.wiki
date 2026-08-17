@@ -11,6 +11,8 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Edits** `servertest.ini` and `SandboxVars.lua` without destroying comments or key order
 - **Manages** Workshop mods and their load order
 - **Schedules** restarts (with in-game countdown warnings) and backups
+- **Restores** a world from any backup, with the current one saved first
+- **Shows** the game's own log files, so crashes can be diagnosed from the panel
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
 ## Pages
