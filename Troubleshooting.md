@@ -46,11 +46,37 @@ INI and SandboxVars are read by the game **at boot**. Restart the server.
 
 (Some options can in principle be changed live via the game's own admin commands — making pzctl use that is [issue #23](https://github.com/cagatay-softgineer/pzctl/issues/23) — but today, restart.)
 
+## I restored the wrong backup
+
+Recoverable — pzctl keeps two copies of what you replaced.
+
+1. **The world it replaced** is still on disk, renamed to
+   `<server_name>.replaced-<timestamp>` next to your save folder. Stop the
+   server, move the bad world aside, rename this one back.
+2. **A backup taken just before the restore** is in your backup folder,
+   created automatically. It is the newest archive with a timestamp
+   immediately before the restore. Restore that one.
+
+Either route gets you back. Prefer the first — it is a direct rename with no
+unzipping involved.
+
+## Restore says "server is running"
+
+Deliberate. Writing over a world the server currently has open would corrupt
+it, so restore refuses rather than doing it anyway.
+
+Stop the server from the panel, then restore. pzctl does not stop it for you,
+because that would disconnect anyone playing on a single button press.
+
+A **crashed** server does not block a restore.
+
 ## My backup folder is enormous
 
 Project Zomboid runs its **own** backups independently of pzctl's, and `BackupsOnStart` defaults to `true` — so every pzctl-initiated restart triggers a PZ-side backup as well.
 
 Check `BackupsCount`, `BackupsOnStart`, `BackupsPeriod` and `BackupsOnVersionChange` in the server INI alongside pzctl's own `backup.retention`. See [[Scheduling and Backups]].
+
+Two further contributors if you have used restore: each restore writes an extra safety archive, and the `<server_name>.replaced-*` folders it leaves behind are full copies of a world that are **never** pruned automatically.
 
 ## The panel will not load from another machine
 

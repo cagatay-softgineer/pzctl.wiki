@@ -33,9 +33,36 @@ Backups run on a separate thread, so a slow archive never delays the scheduler t
 
 ## Restoring
 
-**There is no restore workflow in the panel.** Backups are archives you restore by hand: stop the server, unpack over your save directory, restart.
+Each archive on the **Backups** tab has a **restore** button.
 
-Adding a guarded restore flow is [issue #4](https://github.com/cagatay-softgineer/pzctl/issues/4).
+Restoring replaces your current world. It cannot be undone from the panel, so it is deliberately guarded.
+
+### What it does
+
+1. Validates the archive — it must be a readable zip containing `Saves/` entries
+2. Extracts it to a staging folder **before** touching anything, so a corrupt archive is rejected while your world is still intact
+3. Backs up your current world
+4. Swaps the restored world into place
+5. Restores `servertest.ini`, `servertest_SandboxVars.lua` and `servertest_spawnregions.lua` if the archive contains them
+
+### What it refuses to do
+
+**It will not restore while the server is running.** You get `server is running - stop it before restoring`. Writing over a world the server has open would corrupt it, so stop the server first — pzctl deliberately does not stop it for you, since that would mean disconnecting players from a single button.
+
+A **crashed** server is fine to restore over. That is usually when you want to.
+
+### Your old world is not deleted
+
+The world being replaced is renamed to `<server_name>.replaced-<timestamp>` next to the save folder rather than removed. Together with the automatic pre-restore backup, that means a restore of the wrong archive is itself recoverable.
+
+Two consequences worth knowing:
+
+- A restore creates **one extra backup archive** (the safety copy) each time.
+- The `.replaced-*` folders are **never cleaned up automatically**. They are your last line of defence, but they will accumulate — delete old ones by hand once you are confident the restore was correct.
+
+### Confirmation
+
+The panel asks twice: once showing what the archive contains, and once requiring you to type the world name. The API behind it refuses any restore request that does not explicitly set `confirm: true`, so a stray request cannot trigger one.
 
 ## Overlap with the game's own backups
 

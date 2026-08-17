@@ -53,7 +53,7 @@ This is the UI for `pzctl.json` — see [[Configuration]].
 
 Lists existing archives and offers a manual **back up now** action.
 
-Restoring from a backup is **not** currently supported in the panel — you restore by hand. This is [issue #4](https://github.com/cagatay-softgineer/pzctl/issues/4).
+Each archive has a **restore** button. Restoring replaces the current world, so it is guarded — see [[Scheduling and Backups]] for exactly what it does and what it refuses to do.
 
 ## A note on config changes
 

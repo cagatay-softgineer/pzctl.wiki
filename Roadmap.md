@@ -6,13 +6,15 @@ Every issue traces to a documented Project Zomboid server capability rather than
 
 ## Phases
 
+**Shipped so far:** the test suite (#12, with CI on every push and pull request) and the backup restore workflow (#4).
+
 | Phase | Focus |
 |---|---|
-| **1 — Safety net** | Tests, backup restore, log viewing |
-| **2 — Daily value** | Live config changes, moderation UI, mod update checks |
-| **3 — Depth** | The bulk of operational features |
-| **4 — GM tools** | Event-running and world manipulation |
-| **5 — Big lift** | Cross-platform support |
+| **1 - Safety net** | Tests ✅, backup restore ✅, log viewing (#6) |
+| **2 - Daily value** | Live config changes, moderation UI, mod update checks |
+| **3 - Depth** | The bulk of operational features |
+| **4 - GM tools** | Event-running and world manipulation |
+| **5 - Big lift** | Cross-platform support |
 
 Tests come first because several queued features modify the line-preserving INI and SandboxVars writers, where a silent bug corrupts someone's server config rather than throwing an error.
 
