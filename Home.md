@@ -16,6 +16,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 - **Shows** the game's own log files, and names the mod they blame for a crash
 - **Moderates** players - kick, ban, whitelist and in-game roles, with every action logged
 - **Updates itself** - checks for a newer release on request and installs it
+- **Updates the game server** through SteamCMD, with a backup taken first
 - **Bridges** RCON, falling back to the server's stdin when RCON is not configured
 
 ## Pages
@@ -23,7 +24,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | Page | Contents |
 |---|---|
 | [[Installation]] | Getting pzctl into your server directory and running it |
-| [[Updating]] | Checking for and installing a newer pzctl |
+| [[Updating]] | Updating pzctl, and updating the game server via SteamCMD |
 | [[Configuration]] | Every `pzctl.json` key explained |
 | [[Web Panel]] | What each tab does |
 | [[Moderation]] | Kicking, banning, the whitelist and in-game roles |

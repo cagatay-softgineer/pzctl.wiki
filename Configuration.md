@@ -62,6 +62,8 @@ Note that Windows paths need escaped backslashes in JSON (`C:\\Users\\...`).
 | `cache_dir` | Optional override for the game's cache directory. Empty means default. |
 | `admin_username` / `admin_password` | Required. The server will not boot headless without admin credentials — it would block on an interactive prompt. |
 | `steam` | Whether to run with Steam integration enabled. |
+| `steamcmd_path` | Path to `steamcmd` for updating the game server. Blank means find it on `PATH`. See [[Updating]]. |
+| `steam_app_id` | Steam app to update, default `380870` (the dedicated server). |
 
 ## `java`
 

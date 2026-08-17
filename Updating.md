@@ -1,4 +1,13 @@
-# Updating pzctl
+# Updating
+
+Two separate things can be updated, and they are not related:
+
+| What | Where | Covered |
+|---|---|---|
+| **pzctl itself** | Panel header | Below |
+| **The game server** | Launcher tab | [Updating the game server](#updating-the-game-server) |
+
+## pzctl
 
 The version you are running is shown in the panel header, next to the PZCONTROL name, and printed when the daemon starts.
 
@@ -51,3 +60,41 @@ Keep your `pzctl.json` — it is not in the zip, and replacing the folder does n
 The upgrade validates the download before it touches anything, so a corrupt or interrupted download leaves your install exactly as it was. If it reports a problem, nothing has changed and you can simply try again.
 
 See [[Troubleshooting]] if pzctl will not start after an upgrade — the `pzctl.previous-*` folder is your way back.
+
+---
+
+# Updating the game server
+
+The **Server update** card on the Launcher tab updates Project Zomboid itself, through SteamCMD.
+
+This is separate from updating pzctl. Updating one does not update the other.
+
+## What you need
+
+SteamCMD must be installed. pzctl finds it on your `PATH`, or you can give it an explicit path in the *steamcmd path* box (stored as `steamcmd_path` in `pzctl.json`).
+
+It uses Steam app **380870**, the dedicated server. Anonymous login is used, so you do not need to own the game on the machine.
+
+## Stop the server first
+
+The update will refuse while the server is running. SteamCMD replaces files the running server has open, which is a good way to corrupt an install.
+
+## What it protects you from
+
+**A backup is taken before anything is downloaded.** A bad update is exactly when you want one, and exactly when people find they do not have one. If you have no world yet, that is fine — a fresh install is not treated as a failure.
+
+**It checks the directory first.** This one matters more than it sounds. SteamCMD does not complain if `force_install_dir` points somewhere unexpected — it quietly installs a *second, complete copy* there and reports success. You would be left with an untouched old server and a brand new one somewhere you did not intend, with no error to explain it.
+
+So pzctl refuses to run unless the target directory carries the marks of a real Project Zomboid server install — `StartServer64.bat`, `start-server.sh`, `jre64` and similar. If you see that refusal, pzctl is not installed inside your server directory. See [[Installation]].
+
+## Watching it work
+
+Progress appears in the **Dashboard console**, tagged `steamcmd`, exactly as SteamCMD prints it. An update can take several minutes, and the card shows elapsed time while it runs.
+
+## What it does not touch
+
+Your world, your `servertest.ini`, your SandboxVars and your mods. SteamCMD replaces the server's own files; everything of yours lives in your Zomboid folder and is left alone.
+
+## Afterwards
+
+Start the server again from the panel. If it will not start after an update, check the **Logs** tab — and remember a backup was taken just before, so [[Scheduling and Backups]] has your way back.

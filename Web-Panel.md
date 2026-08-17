@@ -49,7 +49,7 @@ Also a **Check for mod updates** button, which asks the running server whether i
 
 ## Launcher
 
-Daemon settings: identity, Java and memory, supervision behaviour, logging categories, RCON connection details plus a **test** button, schedule job editors, and backup storage.
+Daemon settings: identity, Java and memory, supervision behaviour, game server updates, logging categories, RCON connection details plus a **test** button, schedule job editors, and backup storage.
 
 This is the UI for `pzctl.json` — see [[Configuration]].
 
