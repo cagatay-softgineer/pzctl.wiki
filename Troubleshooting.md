@@ -132,6 +132,23 @@ Expected until you restart. Replacing the files does not swap the code that is a
 
 Close pzctl and start it again. See [[Updating]].
 
+## Docker: the world lost progress when I stopped the container
+
+The stop grace period was too short. pzctl waits up to 90 seconds for the world to
+save; Docker's default is 10, after which it kills the process mid-save.
+
+`docker-compose.yml` sets `stop_grace_period: 120s` for exactly this. If you run the
+container by hand, pass `--stop-timeout 120`. See [[Docker]].
+
+## Docker: the Mods tab is empty
+
+pzctl finds Workshop content by walking up from its own location, so the container
+has to keep Steam's directory shape - the server under `steamapps/common/`, mods
+under `steamapps/workshop/`.
+
+Changing `PZ_SERVER_DIR` to a path outside that shape makes mod discovery find
+nothing, with no error. Keep the default unless you have a reason. See [[Docker]].
+
 ## Still stuck
 
 Open an issue with your OS, Python version, the action that triggered the problem, and the relevant log output. See `CONTRIBUTING.md`.

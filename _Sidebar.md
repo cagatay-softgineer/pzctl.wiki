@@ -4,6 +4,7 @@
 
 **Getting started**
 - [[Installation]]
+- [[Docker]]
 - [[Updating]]
 - [[Configuration]]
 - [[RCON Setup]]

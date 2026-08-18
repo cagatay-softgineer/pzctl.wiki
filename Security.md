@@ -27,6 +27,14 @@ Do not put it directly on the open internet. Put it behind one of:
 - An HTTPS reverse proxy
 - A tunnel — first-class Cloudflare Tunnel support is planned ([#14](https://github.com/cagatay-softgineer/pzctl/issues/14), [#15](https://github.com/cagatay-softgineer/pzctl/issues/15))
 
+## In a container
+
+The panel binds to `0.0.0.0` inside the container, because that is how Docker
+publishes a port. Whatever address you map 8077 to, **the access token is the only
+thing protecting it** - the same position as running with `--host 0.0.0.0`.
+
+RCON is deliberately not published from the container. See [[Docker]].
+
 ## Secrets on disk
 
 `pzctl.json` stores your **admin password**, **RCON password**, and **access token** in cleartext. It is git-ignored by default — keep it that way, and treat the file as a credential.

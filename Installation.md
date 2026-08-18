@@ -1,5 +1,7 @@
 # Installation
 
+Prefer a container? See [[Docker]] - it installs the game server for you.
+
 ## Requirements
 
 - Python **3.11 or newer**

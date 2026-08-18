@@ -26,6 +26,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | Page | Contents |
 |---|---|
 | [[Installation]] | Getting pzctl into your server directory and running it |
+| [[Docker]] | Running pzctl and the server in a container |
 | [[Updating]] | Updating pzctl, and updating the game server via SteamCMD |
 | [[Configuration]] | Every `pzctl.json` key explained |
 | [[Web Panel]] | What each tab does |
