@@ -137,12 +137,14 @@ Your world, your `servertest.ini`, your SandboxVars and your mods. SteamCMD repl
 
 Start the server again from the panel.
 
-**If players cannot join after the game updates**, look in the server log for a line like:
+**Keeping the server current matters** because Steam updates game clients automatically and dedicated servers it does not. Left alone, your server drifts behind your players' clients, and a large enough gap stops them connecting.
+
+Confirm the update took effect from the version line in the log after a boot, not from the Steam client's manifest:
 
 ```
-WARN : Packet ... > No packet handler for type: Drink, EatBody, SandboxOptions, ...
+LOG  : General  ...> version=42.20.3 70207f62e0 demo=false.
 ```
 
-That long list of packet types means **the client is on a newer build than the server**. Players connect and then nothing happens — the log even shows `Connected new client`, which makes it look like the join worked. Steam updates game clients automatically; dedicated servers it does not. Updating the server fixes it.
+If players still cannot join, work through [[Troubleshooting]] rather than assuming the build is at fault — a version gap is only one of several causes, and the log warning that looks most alarming (`No packet handler for type`) is a normal message that appears on every server.
 
 If it will not start at all after an update, check the **Logs** tab — and remember a backup was taken just before, so [[Scheduling and Backups]] has your way back.

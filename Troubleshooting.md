@@ -132,26 +132,64 @@ Expected until you restart. Replacing the files does not swap the code that is a
 
 Close pzctl and start it again. See [[Updating]].
 
-## Players cannot join, and the log says "No packet handler for type"
+## The log says "No packet handler for type" - is my server broken?
 
-The client is on a newer build than the server. Steam updates game clients
-automatically; it does not update dedicated servers.
-
-The log makes this hard to spot, because the connection looks like it worked:
+**No. This warning is normal and you can ignore it.**
 
 ```
-WARN : Packet ... > No packet handler for type: Drink, EatBody, SandboxOptions, ...
+WARN : Packet f:1 ... at PacketsCache.<init> > No packet handler for type:
+Drink, EatBody, SandboxOptions, ReceiveCommand, Ping, ... SendItemListNet.
+```
+
+It appears once, on the **first client connection** after each boot - not at
+startup, which is why it can look like it was caused by whatever you changed most
+recently.
+
+The giveaway that it is harmless is the list itself. It contains `Ping`,
+`ChatMessageFromPlayer` and `SyncPerks`. If those genuinely had no handler, no
+Project Zomboid server would work at all. These packets are dispatched by an older
+code path than the handler registry that emits the warning, so the registry reports
+them once and the server carries on.
+
+What follows it in a healthy log:
+
+```
+WARN : Packet ... > No packet handler for type: Drink, EatBody, ...
 LOG  : General ...> Steam client ... is initiating a connection.
-LOG  : Network ...> Connected new client ... ID # 0
+LOG  : Network ...> Connected new client ... ID # 0.
+LOG  : General f:126 ...> SaveAll took 410 ms.
 ```
 
-The client connects and then stalls, with no error naming the cause. That long list
-of packet types is the giveaway: the client is sending things this server has no
-handler for.
+The frame counter (`f:126`) advancing after the connect is what tells you a player
+is really in the world. If you see that, the join worked.
 
-Stop the server and update it - see [[Updating]]. Note SteamCMD may need running
-twice, and that the Steam client's manifest will keep claiming an update is pending
-even after a successful one.
+## Players cannot join
+
+This warning is not the cause - see above. Work through these instead.
+
+**Is anything reaching the server at all?** Look for `is initiating a connection`
+in the log when someone tries. If nothing appears, the traffic never arrives and the
+problem is network-side, not server-side:
+
+- The server must be listening. Check both the game port and the UDP port from your
+  `.ini` (`DefaultPort` and `UDPPort`).
+- Forward **UDP**, not TCP, for both ports.
+- Windows Firewall must allow the server's own JVM -
+  `<server folder>\jre64\bin\java.exe`. A rule for some other Java installation does
+  not count.
+- If your ISP uses CGNAT, port forwarding cannot work at all. Compare your router's
+  WAN IP against your public IP - if the router shows `100.64-100.127.x`, `172.16-31.x`
+  or `10.x`, there is another NAT above you and you need a public IP from your ISP.
+- Most online port checkers only test TCP, so one reporting your UDP game port
+  "closed" may be telling you nothing.
+
+**Do the builds match?** A server behind the client build can refuse connections.
+Check the version line in the log against your client, and see [[Updating]] - note
+SteamCMD may need running twice, and that the Steam client's manifest keeps claiming
+an update is pending even after a successful one.
+
+**Is a password or whitelist blocking them?** Check `Password` in the `.ini` and the
+whitelist - see [[Moderation]].
 
 ## Docker: the world lost progress when I stopped the container
 
