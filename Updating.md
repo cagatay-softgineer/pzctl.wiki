@@ -91,10 +91,58 @@ So pzctl refuses to run unless the target directory carries the marks of a real 
 
 Progress appears in the **Dashboard console**, tagged `steamcmd`, exactly as SteamCMD prints it. An update can take several minutes, and the card shows elapsed time while it runs.
 
+## SteamCMD may need running twice
+
+**The first run can update SteamCMD itself and stop there, without touching the game at all.**
+
+Its output ends with something like:
+
+```
+[----] Installing update...
+[----] Update complete, launching Steamcmd...
+```
+
+That is SteamCMD upgrading its own bootstrap, not your server. It exits successfully, so it looks like the job is done — but nothing was installed. Run it again and the second run does the real work, ending with:
+
+```
+Success! App '380870' fully installed.
+```
+
+This mostly happens on a fresh SteamCMD, or one that has not been used for a while. If an update finishes suspiciously fast and the server still behaves as though it is on the old build, this is why: run it once more.
+
+## Checking which build you actually have
+
+There are **two** manifest files, and they disagree by design.
+
+| File | What it says |
+|---|---|
+| `steamapps/appmanifest_380870.acf` (Steam's own folder) | Ignore it — it can sit on an old build forever |
+| `<server folder>/steamapps/appmanifest_380870.acf` | **The real one** |
+
+Because pzctl (and any sensible manual command) uses `force_install_dir`, SteamCMD keeps its own manifest **inside the install directory**. The Steam client's copy is not updated and will keep reporting an update as pending.
+
+Look for `buildid` in the one inside your server folder. If it matches `TargetBuildID`, you are current.
+
+The simplest check of all is the server log after a boot:
+
+```
+LOG  : General  ...> version=42.20.3 70207f62e0 demo=false.
+```
+
 ## What it does not touch
 
 Your world, your `servertest.ini`, your SandboxVars and your mods. SteamCMD replaces the server's own files; everything of yours lives in your Zomboid folder and is left alone.
 
 ## Afterwards
 
-Start the server again from the panel. If it will not start after an update, check the **Logs** tab — and remember a backup was taken just before, so [[Scheduling and Backups]] has your way back.
+Start the server again from the panel.
+
+**If players cannot join after the game updates**, look in the server log for a line like:
+
+```
+WARN : Packet ... > No packet handler for type: Drink, EatBody, SandboxOptions, ...
+```
+
+That long list of packet types means **the client is on a newer build than the server**. Players connect and then nothing happens — the log even shows `Connected new client`, which makes it look like the join worked. Steam updates game clients automatically; dedicated servers it does not. Updating the server fixes it.
+
+If it will not start at all after an update, check the **Logs** tab — and remember a backup was taken just before, so [[Scheduling and Backups]] has your way back.

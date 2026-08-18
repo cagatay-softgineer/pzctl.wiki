@@ -132,6 +132,27 @@ Expected until you restart. Replacing the files does not swap the code that is a
 
 Close pzctl and start it again. See [[Updating]].
 
+## Players cannot join, and the log says "No packet handler for type"
+
+The client is on a newer build than the server. Steam updates game clients
+automatically; it does not update dedicated servers.
+
+The log makes this hard to spot, because the connection looks like it worked:
+
+```
+WARN : Packet ... > No packet handler for type: Drink, EatBody, SandboxOptions, ...
+LOG  : General ...> Steam client ... is initiating a connection.
+LOG  : Network ...> Connected new client ... ID # 0
+```
+
+The client connects and then stalls, with no error naming the cause. That long list
+of packet types is the giveaway: the client is sending things this server has no
+handler for.
+
+Stop the server and update it - see [[Updating]]. Note SteamCMD may need running
+twice, and that the Steam client's manifest will keep claiming an update is pending
+even after a successful one.
+
 ## Docker: the world lost progress when I stopped the container
 
 The stop grace period was too short. pzctl waits up to 90 seconds for the world to
