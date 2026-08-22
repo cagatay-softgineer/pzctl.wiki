@@ -163,6 +163,25 @@ LOG  : General f:126 ...> SaveAll took 410 ms.
 The frame counter (`f:126`) advancing after the connect is what tells you a player
 is really in the world. If you see that, the join worked.
 
+## Players say the server is lagging
+
+Open the **Resources** card on the dashboard and look at CPU - both lines. See
+[[Resource trends]] for how to read them.
+
+The trap is looking at only one. A server pinned at 100% of a single core is in
+serious trouble, but on a four-core machine that reads 25% machine-wide, so the
+machine line looks fine. The reverse happens too: something else on the host - a
+backup, an antivirus scan, a second server - can flatten the machine while the
+game process looks calm.
+
+Check memory in the same place. A server sitting at its `xmx` ceiling for a long
+stretch is the pattern behind "just restart it nightly"; [[Configuration]] covers
+the heap settings.
+
+Note these are operating system figures. Project Zomboid exposes no tick-rate
+that pzctl can read, so healthy resources do not by themselves prove the game
+loop is keeping up - they only rule out the most common cause.
+
 ## Players cannot join
 
 This warning is not the cause - see above. Work through these instead.

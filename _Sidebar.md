@@ -19,6 +19,7 @@
 - [[Game master]]
 
 **Operations**
+- [[Resource trends]]
 - [[Diagnosing crashes]]
 - [[Logging]]
 - [[Security]]

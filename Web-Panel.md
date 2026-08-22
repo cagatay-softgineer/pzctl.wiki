@@ -2,7 +2,7 @@
 
 Served at <http://127.0.0.1:8077/> by default. Vanilla HTML/CSS/JS — no framework, no build step.
 
-The header shows server state, uptime, player count, memory use and RCON status, along with Start / Restart / Stop / Kill controls.
+The header shows server state, uptime, player count, memory use, CPU, free disk and RCON status, along with Start / Restart / Stop / Kill controls. The disk tile turns amber below 10% free.
 
 > **Kill** sends the equivalent of SIGKILL and **skips the world save**. Use Stop unless the server is genuinely wedged.
 
@@ -16,6 +16,9 @@ The header shows server state, uptime, player count, memory use and RCON status,
 - A whitelist card: enforce on/off, and adding or removing whitelisted users
 - Upcoming scheduled jobs
 - Key filesystem paths
+- A **Resources** card charting CPU, memory, disk and network for the last two
+  hours, with the server process and the whole machine plotted separately - see
+  [[Resource trends]]
 
 ## Server INI
 

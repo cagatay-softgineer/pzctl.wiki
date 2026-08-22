@@ -37,6 +37,7 @@ Pure Python 3.11+ standard library — no dependencies, no build step, no framew
 | [[Profiles]] | Keeping a test world beside your live one |
 | [[Game data]] | Item and skill catalogs read from the game |
 | [[Game master]] | Spawning vehicles, giving items, granting XP |
+| [[Resource trends]] | CPU, memory, disk and network graphs |
 | [[Security]] | Token auth, binding, and exposing the panel safely |
 | [[Diagnosing crashes]] | Finding the mod that broke the server |
 | [[Logging]] | Controlling how much the server logs |
