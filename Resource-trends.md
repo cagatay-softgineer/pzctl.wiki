@@ -1,9 +1,13 @@
 # Resource trends
 
-*Added in v1.3.0.*
+*Added in v1.3.0. Moved to the top of the dashboard in v1.3.1.*
 
-The dashboard charts CPU, memory, disk and network for the last two hours. It is
-on by default and needs no configuration.
+The **Resources** card sits at the top of the Dashboard tab, above the console,
+and charts CPU, memory, disk and network for the last two hours. It is on by
+default and needs no configuration.
+
+On a wide screen the four graphs sit side by side; the row becomes two-up and
+then single column as the window narrows.
 
 The panel used to show memory as a single live number, which answers "how much
 right now" and nothing else. These graphs answer the questions that actually come

@@ -165,7 +165,8 @@ is really in the world. If you see that, the join worked.
 
 ## Players say the server is lagging
 
-Open the **Resources** card on the dashboard and look at CPU - both lines. See
+Open the **Resources** card at the top of the dashboard and look at CPU - both
+lines. See
 [[Resource trends]] for how to read them.
 
 The trap is looking at only one. A server pinned at 100% of a single core is in
