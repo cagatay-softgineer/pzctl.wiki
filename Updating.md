@@ -71,7 +71,20 @@ This is separate from updating pzctl. Updating one does not update the other.
 
 ## What you need
 
-SteamCMD must be installed. pzctl finds it on your `PATH`, or you can give it an explicit path in the *steamcmd path* box (stored as `steamcmd_path` in `pzctl.json`).
+SteamCMD must be installed. pzctl looks for it in this order:
+
+1. The *steamcmd path* box on the Launcher tab (`steamcmd_path` in `pzctl.json`), if you have set one
+2. Your `PATH`
+3. The usual install locations
+
+| | Checked |
+|---|---|
+| Windows | `C:\steamcmd`, `C:\Program Files\steamcmd`, `C:\Program Files (x86)\steamcmd`, `%USERPROFILE%\steamcmd`, and beside your server install |
+| Linux | `~/steamcmd`, `~/Steam`, `/usr/games`, `/usr/bin`, `/usr/local/bin`, `/opt/steamcmd`, and beside your server install |
+
+That third step exists because **SteamCMD adds nothing to your `PATH`.** It ships as a zip you extract yourself, so a perfectly normal install is invisible to a `PATH` lookup. Before v1.3.2 pzctl only checked the first two and reported "steamcmd not found" on machines that plainly had it.
+
+If it still is not found, the error names the places it looked. Set *steamcmd path* to the full path of the executable and it will be used exactly as given.
 
 It uses Steam app **380870**, the dedicated server. Anonymous login is used, so you do not need to own the game on the machine.
 
@@ -90,6 +103,15 @@ So pzctl refuses to run unless the target directory carries the marks of a real 
 ## Watching it work
 
 Progress appears in the **Dashboard console**, tagged `steamcmd`, exactly as SteamCMD prints it. An update can take several minutes, and the card shows elapsed time while it runs.
+
+The card names the stage, because the first one is silent. **Backing up the world happens before SteamCMD is launched**, and on a large world that is minutes during which SteamCMD has printed nothing at all:
+
+```
+backing up the world first (34s)
+updating - see console (112s)
+```
+
+When it finishes, the card names the backup it took, so you know what to restore if the update goes badly.
 
 ## SteamCMD may need running twice
 

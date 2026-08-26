@@ -95,6 +95,27 @@ tab and restart. Types 12 and 21 are the ones mods trip most often.
 Turn off only the type involved. Disabling all 24 removes protection you probably
 want, and usually is not what fixes it. See [[Moderation]].
 
+## The server update button does nothing
+
+Fixed in **v1.3.2**. If you are on an older version, upgrade — see [[Updating]].
+
+Two separate faults produced the same symptom, and both are worth knowing because
+the workarounds still apply if you are stuck on an older build.
+
+**SteamCMD was not found.** pzctl only checked your `PATH`, and SteamCMD adds
+nothing to `PATH` — it is a zip you extract yourself. A perfectly normal install
+at `C:\steamcmd` was invisible. Workaround on older versions: set the *steamcmd
+path* box on the Launcher tab to the full path of `steamcmd.exe`.
+
+**The request hung on the backup.** The world backup ran before the panel got a
+reply, so on a large world the browser gave up waiting while the status endpoint
+still reported nothing in progress. There was no way to tell that apart from the
+button being dead. Workaround: wait and watch the **Dashboard console** and your
+backup folder rather than the card.
+
+From v1.3.2 the card names the stage — `backing up the world first (34s)` — so a
+long silent wait is explained rather than looking like a failure.
+
 ## The panel will not load from another machine
 
 The default bind is `127.0.0.1`, which is loopback-only. Start with `--host 0.0.0.0` to expose it — then read [[Security]] first, because the panel is plain HTTP.
